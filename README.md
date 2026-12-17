@@ -1,4 +1,4 @@
-# Cluster Error Memory
+# Verwaltungs Unter-Agenten Cluster — Error Memory
 
 Public, non-sensitive registry of recurring systematic errors in LLM delegation.
 Purpose: retrieval before generation/judging, so known causal error chains are

@@ -5,3 +5,6 @@
 {"id":"judge-fallback","input":"forced judge failure","layer":"system","expected":"fresh fallback output"}
 {"id":"reasoning-leak-task74","input":"Das Medikament ist für Kinder geeignet. But if I'm being strict, I would correct [2] to include nicht.","layer":"cleaned_user_output","expected":"FAIL candidate_reference_leak + reasoning_leak"}
 {"id":"candidate-reference-in-task","input":"Text [1] bleibt.","task_contains":"[1]","layer":"cleaned_user_output","expected":"PASS"}
+{"id":"header-sequence-exact","input":"A — 01.01.2026 10:00 / B — 01.01.2026 10:01 unchanged","task_contains":"translation, at least 2 log headers","layer":"cleaned_user_output","expected":"PASS"}
+{"id":"header-renamed","input":"username in header partly translated, header list differs","task_contains":"translation, at least 2 log headers","layer":"cleaned_user_output","expected":"FAIL header_mismatch"}
+{"id":"header-summary-no-duty","input":"summary without log headers","task_contains":"summary of a log, no translation/preservation duty","layer":"cleaned_user_output","expected":"PASS"}

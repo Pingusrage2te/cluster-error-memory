@@ -40,7 +40,7 @@ def main():
  checks['neg_task']=len(re.findall(neg,task));checks['neg_out']=len(re.findall(neg,out))
  if not code_only and checks['neg_task'] and checks['neg_out']==0 and re.search(preserve,task) and len(out.split())>3:issues.append('negation_loss')
  checks['length_ratio']=round(len(out)/max(1,len(task)),2)
- if len(task)>400 and checks['length_ratio']>3:issues.append('length_ratio_excess')
+ if not code_only and len(task)>400 and checks['length_ratio']>3:issues.append('length_ratio_excess')
  en=len(re.findall(r'(?i)\b(the|and|but|if|would|should|candidates|output|being|strict)\b',out));de=len(re.findall(r'(?i)\b(der|die|das|und|nicht|ist|für|mit)\b',out))
  checks['en_markers']=en;checks['de_markers']=de
  if not code_only and de==0 and en>=4 and re.search(r'(?i)deutsch|übersetz',task):issues.append('language_mismatch')
@@ -93,6 +93,7 @@ def main():
   else:
    try:compile(code,'<out>','exec')
    except SyntaxError:issues.append('code_syntax_error')
+ if code_only and '```' in out:issues.append('code_fence')
  if 'ALL TESTS PASSED' in task and 'ALL TESTS PASSED' not in out:issues.append('missing_end_marker')
  # Ausfuehrbarer Abnahmevertrag: Spezifikation als Maschinepruefung,
  # nicht nur Prosa im Prompt (2026-12-17: Zeilenlimits 4/5 verletzt,
@@ -110,7 +111,8 @@ def main():
   for item in contract.get('forbidden',[]):
    cid,pat=(item.get('id','forbidden'),item.get('pattern','')) if isinstance(item,dict) else (item,item)
    if re.search(pat,out,re.M):cinfo['forbidden_found'].append(cid);issues.append('contract_forbidden_found:'+str(cid))
-  if contract.get('end_marker') and contract['end_marker'] not in out:issues.append('contract_end_marker_missing')
+  last=[l for l in out.splitlines() if l.strip()]
+  if contract.get('end_marker') and (not last or contract['end_marker'] not in last[-1]):issues.append('contract_end_marker_missing')
   checks['contract']=cinfo
- print(json.dumps({'ok':not issues,'role':'general_verifier','task_id':os.environ.get('TASK_ID','task-local'),'run_id':os.environ.get('RUN_ID',uuid.uuid4().hex[:12]),'attempt':int(os.environ.get('ATTEMPT','1')),'checker':'general-validator','checker_version':'1.8','ruleset_version':'1.8','output_sha256':hashlib.sha256(out.encode()).hexdigest(),'status':'PASS' if not issues else 'FAIL','timestamp':datetime.datetime.now(datetime.timezone.utc).isoformat(),'failed_checks':issues,'checks':checks,'issues':issues},ensure_ascii=False));return 0 if not issues else 1
+ print(json.dumps({'ok':not issues,'role':'general_verifier','task_id':os.environ.get('TASK_ID','task-local'),'run_id':os.environ.get('RUN_ID',uuid.uuid4().hex[:12]),'attempt':int(os.environ.get('ATTEMPT','1')),'checker':'general-validator','checker_version':'1.11','ruleset_version':'1.11','output_sha256':hashlib.sha256(out.encode()).hexdigest(),'status':'PASS' if not issues else 'FAIL','timestamp':datetime.datetime.now(datetime.timezone.utc).isoformat(),'failed_checks':issues,'checks':checks,'issues':issues},ensure_ascii=False));return 0 if not issues else 1
 if __name__=='__main__':raise SystemExit(main())

@@ -83,3 +83,31 @@ contract and independent acceptance test passed in 1.3 s total.
 Limits: contract regexes check presence/absence, not semantics; a
 required pattern can be satisfied by a comment. Acceptance tests remain
 necessary for behaviour. Contract quality is the spec author's duty.
+
+## 1.9-1.11: end marker position, code length ratio, code fences (2026-12-17)
+
+- 1.9: contract end marker must appear in the last non-empty line;
+  trailing text after the marker fails.
+- 1.10: length-ratio prose heuristic no longer applies to declared
+  code-only output (it false-failed 4/4 valid code outputs).
+- 1.11: markdown fences in code-only output fail as `code_fence`;
+  fences pass syntax checks as template literals but break at runtime
+  when embedded in HTML.
+
+## Generalized defect classes (two game builds, 2026-12-17)
+
+Observed across Minesweeper and Sokoban, stated generally:
+producer/consumer interface mismatch (array vs map, 2D vs flat, field
+names, status enums, return values); state-to-view gap (logic correct,
+entities never rendered); format leak in code-only output (fences,
+duplicate class definition colliding in the delivered artifact);
+incomplete state machine (terminal state, visible feedback, follow-up
+state); undo snapshot taken after mutation; wrong operand and
+off-by-one; parser symbol table not specified; tests inventing layout
+and semantics instead of following fixtures; route-pool exhaustion by
+one failing prompt (fast mode now caps route attempts at 3).
+Countermeasures: one binding interface specification in every partial
+prompt, contract forbids redefinition and fences, integrated acceptance
+loading components together as delivered with user-action simulation and
+visibility assertions per entity type, independent solver/property
+verification, exact fixtures for generated tests.

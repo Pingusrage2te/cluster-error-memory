@@ -26,3 +26,6 @@
 {"id": "contract-required-missing", "checker": "general-verifier", "version": "1.8", "input": "contract required pattern absent", "expected": "FAIL contract_required_missing:<id>"}
 {"id": "contract-forbidden-found", "checker": "general-verifier", "version": "1.8", "input": "contract forbidden pattern present (eval)", "expected": "FAIL contract_forbidden_found:<id>"}
 {"id": "contract-end-marker", "checker": "general-verifier", "version": "1.8", "input": "contract end_marker absent", "expected": "FAIL contract_end_marker_missing"}
+{"id": "code-fence", "checker": "general-verifier", "version": "1.11", "input": "code-only JS wrapped in markdown fences", "expected": "FAIL code_fence"}
+{"id": "end-marker-trailing-text", "checker": "general-verifier", "version": "1.9", "input": "contract end marker followed by error text", "expected": "FAIL contract_end_marker_missing"}
+{"id": "code-length-ratio", "checker": "general-verifier", "version": "1.10", "input": "code-only output much longer than prompt", "expected": "PASS"}

@@ -1,5 +1,5 @@
 {
- "version": "1.4",
+ "version": "1.5",
  "layers": {
   "internal_transport": {
    "markers_allowed": [
@@ -25,7 +25,11 @@
   "required_end_marker",
   "acceptance_contract_limits",
   "acceptance_contract_required_forbidden",
-  "acceptance_command_gate"
+  "acceptance_command_gate",
+  "code_fence",
+  "end_marker_last_line",
+  "integrated_acceptance",
+  "visibility_assertions"
  ],
  "not_proven": [
   "semantic_correctness"

@@ -173,5 +173,33 @@
     "status": "active",
     "verification": "contract/health regression 10/10, verifier regression 12/12, real fast run with contract and acceptance test PASS",
     "version": 1
+  },
+  "interface-mismatch-producer-consumer": {
+    "origin": "Minesweeper and Micro-Sokoban cluster builds 2026-12-17, user-tested",
+    "sha256": "4e74970dd44adc10d7183d45bcf1aa5e056e603f9f880fbf458015656737e232",
+    "status": "active",
+    "verification": "integrated acceptance tests, fence regression, solver/property probes, user test passed after correction",
+    "version": 1
+  },
+  "state-to-view-gap": {
+    "origin": "Minesweeper and Micro-Sokoban cluster builds 2026-12-17, user-tested",
+    "sha256": "0ba56155f6f422e0925d59dbfa6f59393805dc9519da514dde41ab4f6a45a843",
+    "status": "active",
+    "verification": "integrated acceptance tests, fence regression, solver/property probes, user test passed after correction",
+    "version": 1
+  },
+  "format-leak-code-only": {
+    "origin": "Minesweeper and Micro-Sokoban cluster builds 2026-12-17, user-tested",
+    "sha256": "5594a7380ffb0b758f0fe67e7e4169000cd7b1d8afc4d3c5d58134c586bbf27e",
+    "status": "active",
+    "verification": "integrated acceptance tests, fence regression, solver/property probes, user test passed after correction",
+    "version": 1
+  },
+  "route-pool-exhaustion": {
+    "origin": "Minesweeper and Micro-Sokoban cluster builds 2026-12-17, user-tested",
+    "sha256": "db4a0b732ad351c9a95631555b7b068aec1ab25832c86ffe63b2f4b234f49e98",
+    "status": "active",
+    "verification": "integrated acceptance tests, fence regression, solver/property probes, user test passed after correction",
+    "version": 1
   }
 }

@@ -55,3 +55,31 @@ in the same test, cluster code with a real logic bug and cluster tests
 with four wrong assertions passed the general gate and were caught only
 by execution.
 Reference implementation: `validation/general-verifier.py` (checker 1.7).
+
+## 1.8: executable acceptance contracts (2026-12-17)
+
+Origin: Minesweeper programming test, same day. Specification limits
+(line limits, required API, forbidden constructs) existed only as prose
+in prompts. Four of five cluster outputs violated their line limit and
+no check fired; a core-logic bug and four wrong test assertions also
+passed structural validation. Prose requirements are not enforcement.
+
+Fix: `--contract-file` JSON, written before generation, enforced by the
+verifier: `max_lines`, `min_lines`, `max_chars`, `min_chars`,
+`required`/`forbidden` as `{id, pattern}` regex lists, `end_marker`,
+`language` and `code_only` overrides. Violations fail as
+`contract_max_lines`, `contract_required_missing:<id>`,
+`contract_forbidden_found:<id>`, `contract_end_marker_missing` etc.
+The delegating runner additionally supports an operator-supplied
+acceptance command (`--accept-cmd`, no shell, timeout, expected output
+marker) so independent specification tests run inside the cluster path;
+failure escalates instead of releasing.
+
+Regression: contract/health suite 10/10 (contract pass, max-lines,
+required-missing, forbidden-found, end-marker cases plus route-health
+demotion), verifier regression 12/12 unchanged. Real fast-mode run with
+contract and independent acceptance test passed in 1.3 s total.
+
+Limits: contract regexes check presence/absence, not semantics; a
+required pattern can be satisfied by a comment. Acceptance tests remain
+necessary for behaviour. Contract quality is the spec author's duty.

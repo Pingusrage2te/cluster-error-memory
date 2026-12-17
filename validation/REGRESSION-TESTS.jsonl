@@ -21,3 +21,8 @@
 {"id": "verhalten-no-preservation-trigger", "input": "task contains Verhalten, output without negation, no translation duty", "layer": "cleaned_user_output", "expected": "PASS (word-boundary preservation trigger)"}
 {"id": "candidate-word-leak-label", "input": "Candidate A is the better version", "layer": "cleaned_user_output", "expected": "FAIL candidate_word_leak"}
 {"id": "missing-required-end-marker", "input": "code output without required ALL TESTS PASSED marker", "task_contains": "ALL TESTS PASSED", "layer": "cleaned_user_output", "expected": "FAIL missing_end_marker"}
+{"id": "contract-pass", "checker": "general-verifier", "version": "1.8", "input": "code-only JS with contract max_lines/required/forbidden satisfied", "expected": "PASS"}
+{"id": "contract-max-lines", "checker": "general-verifier", "version": "1.8", "input": "code-only JS exceeding contract max_lines", "expected": "FAIL contract_max_lines"}
+{"id": "contract-required-missing", "checker": "general-verifier", "version": "1.8", "input": "contract required pattern absent", "expected": "FAIL contract_required_missing:<id>"}
+{"id": "contract-forbidden-found", "checker": "general-verifier", "version": "1.8", "input": "contract forbidden pattern present (eval)", "expected": "FAIL contract_forbidden_found:<id>"}
+{"id": "contract-end-marker", "checker": "general-verifier", "version": "1.8", "input": "contract end_marker absent", "expected": "FAIL contract_end_marker_missing"}

@@ -2,10 +2,14 @@
 """General verifier: above judge, below Cabal. Final deterministic gate."""
 import argparse,collections,datetime,hashlib,json,os,re,subprocess,tempfile,uuid
 def main():
- p=argparse.ArgumentParser();p.add_argument('--task-file');p.add_argument('--output-file',required=True);p.add_argument('--judge');p.add_argument('--require');p.add_argument('--forbid');a=p.parse_args()
+ p=argparse.ArgumentParser();p.add_argument('--task-file');p.add_argument('--output-file',required=True);p.add_argument('--judge');p.add_argument('--require');p.add_argument('--forbid');p.add_argument('--contract-file');a=p.parse_args()
  issues=[];checks={}
  out=open(a.output_file,encoding='utf-8',errors='replace').read() if os.path.exists(a.output_file) else ''
  task=open(a.task_file,encoding='utf-8',errors='replace').read() if a.task_file and os.path.exists(a.task_file) else ''
+ contract={}
+ if a.contract_file:
+  try:contract=json.load(open(a.contract_file,encoding='utf-8'))
+  except Exception:issues.append('contract_unreadable')
  checks['judge']=a.judge;checks['sha256']=hashlib.sha256(out.encode()).hexdigest()[:16];checks['chars']=len(out)
  if not out.strip():issues.append('empty_output')
  if re.match(r'^\[\d+\]\s*$',out.strip()):issues.append('candidate_label_only')
@@ -27,7 +31,7 @@ def main():
  # Declared code-only output (JS/CSS/Python/HTML) is not prose: negation
  # parity, prose repetition and language markers do not apply to it.
  # (2026-12-17 Minesweeper core: valid JS failed all three heuristics.)
- code_only=bool(re.search(r'(?i)ausgabe ist ausschlie(?:ss|ß)lich (?:der |das )?(?:code|css|html)|\bnur (?:code|css)\b',task))
+ code_only=bool(contract.get('code_only')) or bool(re.search(r'(?i)ausgabe ist ausschlie(?:ss|ß)lich (?:der |das )?(?:code|css|html)|\bnur (?:code|css)\b',task))
  checks['code_only']=code_only
  # structural: negation parity, length ratio, language binding (heuristic flags)
  # Word boundaries: 'Verhalten' must not trigger the 'erhalt' preservation rule.
@@ -71,6 +75,7 @@ def main():
   elif re.search(r'(?i)\bpython\b',task):lang='python'
   elif re.search(r'(?i)\bcss\b',task):lang='css'
   else:lang='python'
+  if contract.get('language'):lang=contract['language']
   checks['code_lang']=lang
   if lang=='javascript':
    # A lone class-method fragment is valid repair output but not a valid
@@ -89,5 +94,23 @@ def main():
    try:compile(code,'<out>','exec')
    except SyntaxError:issues.append('code_syntax_error')
  if 'ALL TESTS PASSED' in task and 'ALL TESTS PASSED' not in out:issues.append('missing_end_marker')
- print(json.dumps({'ok':not issues,'role':'general_verifier','task_id':os.environ.get('TASK_ID','task-local'),'run_id':os.environ.get('RUN_ID',uuid.uuid4().hex[:12]),'attempt':int(os.environ.get('ATTEMPT','1')),'checker':'general-validator','checker_version':'1.7','ruleset_version':'1.7','output_sha256':hashlib.sha256(out.encode()).hexdigest(),'status':'PASS' if not issues else 'FAIL','timestamp':datetime.datetime.now(datetime.timezone.utc).isoformat(),'failed_checks':issues,'checks':checks,'issues':issues},ensure_ascii=False));return 0 if not issues else 1
+ # Ausfuehrbarer Abnahmevertrag: Spezifikation als Maschinepruefung,
+ # nicht nur Prosa im Prompt (2026-12-17: Zeilenlimits 4/5 verletzt,
+ # keine Pruefung schlug an).
+ if contract:
+  lines=out.count('\n')+(0 if out.endswith('\n') or not out else 1)
+  cinfo={'lines':lines,'chars':len(out),'missing':[],'forbidden_found':[]}
+  if contract.get('max_lines') and lines>contract['max_lines']:issues.append('contract_max_lines')
+  if contract.get('min_lines') and lines<contract['min_lines']:issues.append('contract_min_lines')
+  if contract.get('max_chars') and len(out)>contract['max_chars']:issues.append('contract_max_chars')
+  if contract.get('min_chars') and len(out)<contract['min_chars']:issues.append('contract_min_chars')
+  for item in contract.get('required',[]):
+   cid,pat=(item.get('id','required'),item.get('pattern','')) if isinstance(item,dict) else (item,item)
+   if not re.search(pat,out,re.M):cinfo['missing'].append(cid);issues.append('contract_required_missing:'+str(cid))
+  for item in contract.get('forbidden',[]):
+   cid,pat=(item.get('id','forbidden'),item.get('pattern','')) if isinstance(item,dict) else (item,item)
+   if re.search(pat,out,re.M):cinfo['forbidden_found'].append(cid);issues.append('contract_forbidden_found:'+str(cid))
+  if contract.get('end_marker') and contract['end_marker'] not in out:issues.append('contract_end_marker_missing')
+  checks['contract']=cinfo
+ print(json.dumps({'ok':not issues,'role':'general_verifier','task_id':os.environ.get('TASK_ID','task-local'),'run_id':os.environ.get('RUN_ID',uuid.uuid4().hex[:12]),'attempt':int(os.environ.get('ATTEMPT','1')),'checker':'general-validator','checker_version':'1.8','ruleset_version':'1.8','output_sha256':hashlib.sha256(out.encode()).hexdigest(),'status':'PASS' if not issues else 'FAIL','timestamp':datetime.datetime.now(datetime.timezone.utc).isoformat(),'failed_checks':issues,'checks':checks,'issues':issues},ensure_ascii=False));return 0 if not issues else 1
 if __name__=='__main__':raise SystemExit(main())

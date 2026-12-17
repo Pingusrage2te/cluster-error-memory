@@ -166,5 +166,12 @@
     "status": "active",
     "verification": "benchmark regression",
     "version": 1
+  },
+  "prose-limits-not-enforced": {
+    "origin": "Minesweeper programming test with routine cluster use 2026-12-17; priorities review same evening",
+    "sha256": "38dc07a4cea6270240f962082bf709147b3c74b718ab2a55dd7f5290f979dd0c",
+    "status": "active",
+    "verification": "contract/health regression 10/10, verifier regression 12/12, real fast run with contract and acceptance test PASS",
+    "version": 1
   }
 }

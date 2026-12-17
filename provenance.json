@@ -113,7 +113,7 @@
   },
   "reasoning-only-output": {
     "origin": "observed delegation failure 2026-12-17 test script",
-    "sha256": "bb682ceed751267e8ef83b8e91e928a55b4bdaa69cdf4ce0b488bcd6ea1b2d09",
+    "sha256": "3108675d63f8e809134449c89574e1c904c6fc3c157145c514474b0072e012e6",
     "status": "active",
     "verification": "mock test 4/4",
     "version": 1

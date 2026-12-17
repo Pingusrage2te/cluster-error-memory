@@ -1,205 +1,209 @@
 {
-  "answer-sentence-only-name": {
-    "origin": "verified benchmark or observed delegation failure",
-    "sha256": "0ca4c551af825ad307d134659759590379eb6b8f989048456a1203cd17ef201a",
-    "status": "active",
-    "verification": "deterministic check or judge-confirmed retest",
-    "version": 1
-  },
-  "batch-format-collapse": {
-    "origin": "verified benchmark or observed delegation failure",
-    "sha256": "90ab35edd2154f540b9a409916b1d66b28ec26471c36e962c99c91748479b5a4",
-    "status": "active",
-    "verification": "deterministic check or judge-confirmed retest",
-    "version": 1
-  },
-  "candidate-index-leak": {
-    "origin": "80-task cluster benchmark 2026-12-17",
-    "sha256": "fbfea6038f6ed480cbbe1936ad3f4405ea422a7477d676896abe8aca27292026",
-    "status": "active",
-    "verification": "deterministic benchmark check",
-    "version": 1
-  },
-  "case-transform-literal": {
-    "origin": "final benchmark A 2026-12-17, 79/80",
-    "sha256": "3521d05077f1bd69f794f1aa83b7773f732ee94881f90dd56644efee3174c048",
-    "status": "active",
-    "verification": "deterministic benchmark check",
-    "version": 1
-  },
-  "date-difference-ambiguity": {
-    "origin": "verified benchmark or observed delegation failure",
-    "sha256": "9eee1d2eb554ee43e8ad4d5b8ba53619b0df5c788eb3d000d60af980ad1bafc1",
-    "status": "active",
-    "verification": "deterministic check or judge-confirmed retest",
-    "version": 1
-  },
-  "equation-echo-only-number": {
-    "origin": "verified benchmark or observed delegation failure",
-    "sha256": "5a30da8a3259e8cdb2c2df0346b5145ab22a53368130c623cb3cf4366e1d7879",
-    "status": "active",
-    "verification": "deterministic check or judge-confirmed retest",
-    "version": 1
-  },
-  "json-markdown-fence": {
-    "origin": "verified benchmark or observed delegation failure",
-    "sha256": "abbd0dc16b7cfec48ee65fc1d7ef180d51728deab03a421bf8c988e3a1f54275",
-    "status": "active",
-    "verification": "deterministic check or judge-confirmed retest",
-    "version": 1
-  },
-  "judge-fallback-crash": {
-    "origin": "80-task cluster benchmark 2026-12-17",
-    "sha256": "7e12ce17d086c2e40a5106987dc5c29c15eea185f718578eb50c1da24df4fbc0",
-    "status": "active",
-    "verification": "deterministic benchmark check",
-    "version": 1
-  },
-  "judge-reasoning-leak-require-anywhere": {
-    "origin": "final benchmark B 2026-12-17, task 74 reasoning leak",
-    "sha256": "47c0f3a1781377bc8fb5837f8a82131b9f24189c7c201ad3839b943344d6d484",
-    "status": "active",
-    "verification": "deterministic general-verifier 1.1 regression, 5 cases",
-    "version": 1
-  },
-  "judge-specialist-correlation": {
-    "origin": "facharbeiter benchmark 2026-12-17",
-    "sha256": "177b183f98e0a548ad2a41c792b40bda5b24e69b8af17ea0b03eeba0d2dbeb7f",
-    "status": "active",
-    "verification": "benchmark regression",
-    "version": 1
-  },
-  "majority-systematic-bias": {
-    "origin": "verified benchmark or observed delegation failure",
-    "sha256": "451150d8f284ab244d2922bf0559d409907d2cf4cc3096e24cbf44f80068cdc9",
-    "status": "active",
-    "verification": "deterministic check or judge-confirmed retest",
-    "version": 1
-  },
-  "negation-loss": {
-    "origin": "benchmark B task 74",
-    "sha256": "42465de37072daaed1e9f61dc766ca9711ad55f5e1b250cc3ab6859a50797500",
-    "status": "active",
-    "verification": "general verifier 1.2 negation_loss test",
-    "version": 2
-  },
-  "only-value-sentence-majority": {
-    "origin": "80-task cluster benchmark 2026-12-17",
-    "sha256": "9bb50ea42e836ff708545bb1a06a2cb125923b3f467a790715aee9b37d07beb7",
-    "status": "active",
-    "verification": "deterministic benchmark check",
-    "version": 1
-  },
-  "parity-majority-error": {
-    "origin": "80-task cluster benchmark 2026-12-17",
-    "sha256": "66a3b8e7639a16076a4919529cb2e9d59dbf7bbb6a9e0f84f34e03db2f42f30a",
-    "status": "active",
-    "verification": "deterministic benchmark check",
-    "version": 1
-  },
-  "percent-placeholder-collapse": {
-    "origin": "verified benchmark or observed delegation failure",
-    "sha256": "ee2a9a734714f1d36cab6533e81458eb10cfd72a6930de724072cd26bc28a205",
-    "status": "active",
-    "verification": "deterministic check or judge-confirmed retest",
-    "version": 1
-  },
-  "reasoning-leak-truncation": {
-    "origin": "verified benchmark or observed delegation failure",
-    "sha256": "fb591287103e54bbbd0395384d769e86c9f3a3243aa0642c34d53e9850b6a403",
-    "status": "active",
-    "verification": "deterministic check or judge-confirmed retest",
-    "version": 1
-  },
-  "reasoning-only-output": {
-    "origin": "observed delegation failure 2026-12-17 test script",
-    "sha256": "3108675d63f8e809134449c89574e1c904c6fc3c157145c514474b0072e012e6",
-    "status": "active",
-    "verification": "mock test 4/4",
-    "version": 1
-  },
-  "repetition-quality-collapse": {
-    "origin": "verified benchmark or observed delegation failure",
-    "sha256": "258fea93125b787d70d5bc9cef4e559d7f5ec26d42e63653a3b87f81d6615163",
-    "status": "active",
-    "verification": "deterministic check or judge-confirmed retest",
-    "version": 1
-  },
-  "short-entry-omission": {
-    "origin": "verified benchmark or observed delegation failure",
-    "sha256": "20e98ce575a93187507e5669e6dea3438946c4bc8a2a7017f792bcfa1d3d2474",
-    "status": "active",
-    "verification": "deterministic check or judge-confirmed retest",
-    "version": 1
-  },
-  "source-copy-majority": {
-    "origin": "verified benchmark or observed delegation failure",
-    "sha256": "b5a73335551de95429227f0af60066f75b2c01ba5768b913c44c6e0dc7a32452",
-    "status": "active",
-    "verification": "deterministic check or judge-confirmed retest",
-    "version": 1
-  },
-  "specialist-route-failure": {
-    "origin": "facharbeiter benchmark 2026-12-17",
-    "sha256": "4f5c0c39fb3f5d7dd81bdf45d8640497c192c3e2df7fa723c7db3826a0d7a26e",
-    "status": "active",
-    "verification": "benchmark regression",
-    "version": 1
-  },
-  "translation-ministry": {
-    "origin": "verified benchmark or observed delegation failure",
-    "sha256": "a29076cfe2651e838bd3de8aadc6bf65a1de5fcbdbd9aff322db367e6993c965",
-    "status": "active",
-    "verification": "deterministic check or judge-confirmed retest",
-    "version": 1
-  },
-  "validator-prose-heuristics-on-code": {
-    "origin": "Minesweeper programming test with routine cluster use 2026-12-17",
-    "sha256": "8b467d9c1f9903dd079c2ac0cdc77ef1a1f2d7db047006398e7eef250a3f2b15",
-    "status": "active",
-    "verification": "general verifier regression 12/12 incl. negative cases",
-    "version": 1
-  },
-  "verifier-false-positive-context": {
-    "origin": "facharbeiter benchmark 2026-12-17",
-    "sha256": "7405fdcabf43559b036634d993cd572cb06f31e995c914731ef76cc9192f5a34",
-    "status": "active",
-    "verification": "benchmark regression",
-    "version": 1
-  },
-  "prose-limits-not-enforced": {
-    "origin": "Minesweeper programming test with routine cluster use 2026-12-17; priorities review same evening",
-    "sha256": "38dc07a4cea6270240f962082bf709147b3c74b718ab2a55dd7f5290f979dd0c",
-    "status": "active",
-    "verification": "contract/health regression 10/10, verifier regression 12/12, real fast run with contract and acceptance test PASS",
-    "version": 1
-  },
-  "interface-mismatch-producer-consumer": {
-    "origin": "Minesweeper and Micro-Sokoban cluster builds 2026-12-17, user-tested",
-    "sha256": "4e74970dd44adc10d7183d45bcf1aa5e056e603f9f880fbf458015656737e232",
-    "status": "active",
-    "verification": "integrated acceptance tests, fence regression, solver/property probes, user test passed after correction",
-    "version": 1
-  },
-  "state-to-view-gap": {
-    "origin": "Minesweeper and Micro-Sokoban cluster builds 2026-12-17, user-tested",
-    "sha256": "0ba56155f6f422e0925d59dbfa6f59393805dc9519da514dde41ab4f6a45a843",
-    "status": "active",
-    "verification": "integrated acceptance tests, fence regression, solver/property probes, user test passed after correction",
-    "version": 1
-  },
-  "format-leak-code-only": {
-    "origin": "Minesweeper and Micro-Sokoban cluster builds 2026-12-17, user-tested",
-    "sha256": "5594a7380ffb0b758f0fe67e7e4169000cd7b1d8afc4d3c5d58134c586bbf27e",
-    "status": "active",
-    "verification": "integrated acceptance tests, fence regression, solver/property probes, user test passed after correction",
-    "version": 1
-  },
-  "route-pool-exhaustion": {
-    "origin": "Minesweeper and Micro-Sokoban cluster builds 2026-12-17, user-tested",
-    "sha256": "db4a0b732ad351c9a95631555b7b068aec1ab25832c86ffe63b2f4b234f49e98",
-    "status": "active",
-    "verification": "integrated acceptance tests, fence regression, solver/property probes, user test passed after correction",
-    "version": 1
-  }
+ "answer-sentence-only-name": {
+  "origin": "verified benchmark or observed delegation failure",
+  "sha256": "0ca4c551af825ad307d134659759590379eb6b8f989048456a1203cd17ef201a",
+  "status": "active",
+  "verification": "deterministic check or judge-confirmed retest",
+  "version": 1
+ },
+ "batch-format-collapse": {
+  "origin": "verified benchmark or observed delegation failure",
+  "sha256": "90ab35edd2154f540b9a409916b1d66b28ec26471c36e962c99c91748479b5a4",
+  "status": "active",
+  "verification": "deterministic check or judge-confirmed retest",
+  "version": 1
+ },
+ "candidate-index-leak": {
+  "origin": "80-task cluster benchmark 2026-12-17",
+  "sha256": "fbfea6038f6ed480cbbe1936ad3f4405ea422a7477d676896abe8aca27292026",
+  "status": "active",
+  "verification": "deterministic benchmark check",
+  "version": 1
+ },
+ "case-transform-literal": {
+  "origin": "final benchmark A 2026-12-17, 79/80",
+  "sha256": "3521d05077f1bd69f794f1aa83b7773f732ee94881f90dd56644efee3174c048",
+  "status": "active",
+  "verification": "deterministic benchmark check",
+  "version": 1
+ },
+ "date-difference-ambiguity": {
+  "origin": "verified benchmark or observed delegation failure",
+  "sha256": "9eee1d2eb554ee43e8ad4d5b8ba53619b0df5c788eb3d000d60af980ad1bafc1",
+  "status": "active",
+  "verification": "deterministic check or judge-confirmed retest",
+  "version": 1
+ },
+ "equation-echo-only-number": {
+  "origin": "verified benchmark or observed delegation failure",
+  "sha256": "5a30da8a3259e8cdb2c2df0346b5145ab22a53368130c623cb3cf4366e1d7879",
+  "status": "active",
+  "verification": "deterministic check or judge-confirmed retest",
+  "version": 1
+ },
+ "json-markdown-fence": {
+  "origin": "verified benchmark or observed delegation failure",
+  "sha256": "abbd0dc16b7cfec48ee65fc1d7ef180d51728deab03a421bf8c988e3a1f54275",
+  "status": "active",
+  "verification": "deterministic check or judge-confirmed retest",
+  "version": 1
+ },
+ "judge-fallback-crash": {
+  "origin": "80-task cluster benchmark 2026-12-17",
+  "sha256": "7e12ce17d086c2e40a5106987dc5c29c15eea185f718578eb50c1da24df4fbc0",
+  "status": "active",
+  "verification": "deterministic benchmark check",
+  "version": 1
+ },
+ "judge-reasoning-leak-require-anywhere": {
+  "origin": "final benchmark B 2026-12-17, task 74 reasoning leak",
+  "sha256": "47c0f3a1781377bc8fb5837f8a82131b9f24189c7c201ad3839b943344d6d484",
+  "status": "active",
+  "verification": "deterministic general-verifier 1.1 regression, 5 cases",
+  "version": 1
+ },
+ "judge-specialist-correlation": {
+  "origin": "facharbeiter benchmark 2026-12-17",
+  "sha256": "177b183f98e0a548ad2a41c792b40bda5b24e69b8af17ea0b03eeba0d2dbeb7f",
+  "status": "active",
+  "verification": "benchmark regression",
+  "version": 1
+ },
+ "majority-systematic-bias": {
+  "origin": "verified benchmark or observed delegation failure",
+  "sha256": "451150d8f284ab244d2922bf0559d409907d2cf4cc3096e24cbf44f80068cdc9",
+  "status": "active",
+  "verification": "deterministic check or judge-confirmed retest",
+  "version": 1
+ },
+ "negation-loss": {
+  "origin": "benchmark B task 74",
+  "sha256": "42465de37072daaed1e9f61dc766ca9711ad55f5e1b250cc3ab6859a50797500",
+  "status": "active",
+  "verification": "general verifier 1.2 negation_loss test",
+  "version": 2
+ },
+ "only-value-sentence-majority": {
+  "origin": "80-task cluster benchmark 2026-12-17",
+  "sha256": "9bb50ea42e836ff708545bb1a06a2cb125923b3f467a790715aee9b37d07beb7",
+  "status": "active",
+  "verification": "deterministic benchmark check",
+  "version": 1
+ },
+ "parity-majority-error": {
+  "origin": "80-task cluster benchmark 2026-12-17",
+  "sha256": "66a3b8e7639a16076a4919529cb2e9d59dbf7bbb6a9e0f84f34e03db2f42f30a",
+  "status": "active",
+  "verification": "deterministic benchmark check",
+  "version": 1
+ },
+ "percent-placeholder-collapse": {
+  "origin": "verified benchmark or observed delegation failure",
+  "sha256": "ee2a9a734714f1d36cab6533e81458eb10cfd72a6930de724072cd26bc28a205",
+  "status": "active",
+  "verification": "deterministic check or judge-confirmed retest",
+  "version": 1
+ },
+ "reasoning-leak-truncation": {
+  "origin": "verified benchmark or observed delegation failure",
+  "sha256": "fb591287103e54bbbd0395384d769e86c9f3a3243aa0642c34d53e9850b6a403",
+  "status": "active",
+  "verification": "deterministic check or judge-confirmed retest",
+  "version": 1
+ },
+ "reasoning-only-output": {
+  "origin": "observed delegation failure 2026-12-17 test script",
+  "sha256": "3108675d63f8e809134449c89574e1c904c6fc3c157145c514474b0072e012e6",
+  "status": "active",
+  "verification": "mock test 4/4",
+  "version": 1
+ },
+ "repetition-quality-collapse": {
+  "origin": "verified benchmark or observed delegation failure",
+  "sha256": "258fea93125b787d70d5bc9cef4e559d7f5ec26d42e63653a3b87f81d6615163",
+  "status": "active",
+  "verification": "deterministic check or judge-confirmed retest",
+  "version": 1
+ },
+ "short-entry-omission": {
+  "origin": "verified benchmark or observed delegation failure",
+  "sha256": "20e98ce575a93187507e5669e6dea3438946c4bc8a2a7017f792bcfa1d3d2474",
+  "status": "active",
+  "verification": "deterministic check or judge-confirmed retest",
+  "version": 1
+ },
+ "source-copy-majority": {
+  "origin": "verified benchmark or observed delegation failure",
+  "sha256": "b5a73335551de95429227f0af60066f75b2c01ba5768b913c44c6e0dc7a32452",
+  "status": "active",
+  "verification": "deterministic check or judge-confirmed retest",
+  "version": 1
+ },
+ "specialist-route-failure": {
+  "origin": "facharbeiter benchmark 2026-12-17",
+  "sha256": "4f5c0c39fb3f5d7dd81bdf45d8640497c192c3e2df7fa723c7db3826a0d7a26e",
+  "status": "active",
+  "verification": "benchmark regression",
+  "version": 1
+ },
+ "translation-ministry": {
+  "origin": "verified benchmark or observed delegation failure",
+  "sha256": "a29076cfe2651e838bd3de8aadc6bf65a1de5fcbdbd9aff322db367e6993c965",
+  "status": "active",
+  "verification": "deterministic check or judge-confirmed retest",
+  "version": 1
+ },
+ "validator-prose-heuristics-on-code": {
+  "origin": "Minesweeper programming test with routine cluster use 2026-12-17",
+  "sha256": "8b467d9c1f9903dd079c2ac0cdc77ef1a1f2d7db047006398e7eef250a3f2b15",
+  "status": "active",
+  "verification": "general verifier regression 12/12 incl. negative cases",
+  "version": 1
+ },
+ "verifier-false-positive-context": {
+  "origin": "facharbeiter benchmark 2026-12-17",
+  "sha256": "7405fdcabf43559b036634d993cd572cb06f31e995c914731ef76cc9192f5a34",
+  "status": "active",
+  "verification": "benchmark regression",
+  "version": 1
+ },
+ "prose-limits-not-enforced": {
+  "origin": "Minesweeper programming test with routine cluster use 2026-12-17; priorities review same evening",
+  "sha256": "38dc07a4cea6270240f962082bf709147b3c74b718ab2a55dd7f5290f979dd0c",
+  "status": "active",
+  "verification": "contract/health regression 10/10, verifier regression 12/12, real fast run with contract and acceptance test PASS",
+  "version": 1
+ },
+ "interface-mismatch-producer-consumer": {
+  "origin": "Minesweeper and Micro-Sokoban cluster builds 2026-12-17, user-tested",
+  "sha256": "4e74970dd44adc10d7183d45bcf1aa5e056e603f9f880fbf458015656737e232",
+  "status": "active",
+  "verification": "integrated acceptance tests, fence regression, solver/property probes, user test passed after correction",
+  "version": 1
+ },
+ "state-to-view-gap": {
+  "origin": "Minesweeper and Micro-Sokoban cluster builds 2026-12-17, user-tested",
+  "sha256": "0ba56155f6f422e0925d59dbfa6f59393805dc9519da514dde41ab4f6a45a843",
+  "status": "active",
+  "verification": "integrated acceptance tests, fence regression, solver/property probes, user test passed after correction",
+  "version": 1
+ },
+ "format-leak-code-only": {
+  "origin": "Minesweeper and Micro-Sokoban cluster builds 2026-12-17, user-tested",
+  "sha256": "5594a7380ffb0b758f0fe67e7e4169000cd7b1d8afc4d3c5d58134c586bbf27e",
+  "status": "active",
+  "verification": "integrated acceptance tests, fence regression, solver/property probes, user test passed after correction",
+  "version": 1
+ },
+ "route-pool-exhaustion": {
+  "origin": "Minesweeper and Micro-Sokoban cluster builds 2026-12-17, user-tested",
+  "sha256": "db4a0b732ad351c9a95631555b7b068aec1ab25832c86ffe63b2f4b234f49e98",
+  "status": "active",
+  "verification": "integrated acceptance tests, fence regression, solver/property probes, user test passed after correction",
+  "version": 1
+ },
+ "localisation-long-entry-truncation": {
+  "source": "HOI4 mod localisation benchmark 2026-12-17, 30 entries, solar completion 4000/4000 truncated",
+  "sha256": "ed639540c521e7d4e67509d05345026aa21c994460305cfc7e4e5c7d38727e75"
+ }
 }

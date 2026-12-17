@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """General verifier: above judge, below Cabal. Final deterministic gate."""
-import argparse,collections,datetime,hashlib,json,os,re,uuid
+import argparse,collections,datetime,hashlib,json,os,re,subprocess,tempfile,uuid
 def main():
  p=argparse.ArgumentParser();p.add_argument('--task-file');p.add_argument('--output-file',required=True);p.add_argument('--judge');p.add_argument('--require');p.add_argument('--forbid');a=p.parse_args()
  issues=[];checks={}
@@ -24,18 +24,25 @@ def main():
   if need and got!=need:issues.append('markup_mismatch:'+pat)
  # only-value tasks must not be sentences
  if re.search(r'nur (zahl|name|buchstabe|wort|ergebnis|ausgabe)',task.lower()) and len(out.split())>3:issues.append('only_value_sentence')
+ # Declared code-only output (JS/CSS/Python/HTML) is not prose: negation
+ # parity, prose repetition and language markers do not apply to it.
+ # (2026-12-17 Minesweeper core: valid JS failed all three heuristics.)
+ code_only=bool(re.search(r'(?i)ausgabe ist ausschlie(?:ss|ß)lich (?:der |das )?(?:code|css|html)|\bnur (?:code|css)\b',task))
+ checks['code_only']=code_only
  # structural: negation parity, length ratio, language binding (heuristic flags)
+ # Word boundaries: 'Verhalten' must not trigger the 'erhalt' preservation rule.
+ preserve=r'(?i)\b(?:übersetz\w*|negation\w*|erhalt\w*|bewahr\w*)'
  neg=r'(?i)\b(nicht|kein\w*|ohne|nie|niemals|not|no|never|without)\b'
  checks['neg_task']=len(re.findall(neg,task));checks['neg_out']=len(re.findall(neg,out))
- if checks['neg_task'] and checks['neg_out']==0 and re.search(r'(?i)übersetz|negation|erhalt|bewahr',task) and len(out.split())>3:issues.append('negation_loss')
+ if not code_only and checks['neg_task'] and checks['neg_out']==0 and re.search(preserve,task) and len(out.split())>3:issues.append('negation_loss')
  checks['length_ratio']=round(len(out)/max(1,len(task)),2)
  if len(task)>400 and checks['length_ratio']>3:issues.append('length_ratio_excess')
  en=len(re.findall(r'(?i)\b(the|and|but|if|would|should|candidates|output|being|strict)\b',out));de=len(re.findall(r'(?i)\b(der|die|das|und|nicht|ist|für|mit)\b',out))
  checks['en_markers']=en;checks['de_markers']=de
- if de==0 and en>=4 and re.search(r'(?i)deutsch|übersetz',task):issues.append('language_mismatch')
+ if not code_only and de==0 and en>=4 and re.search(r'(?i)deutsch|übersetz',task):issues.append('language_mismatch')
  words=re.findall(r'\S+',out.lower());checks['repetition']=round(1-len(set(words))/len(words),3) if len(words)>20 else 0
  tw=re.findall(r'\S+',task.lower());trep=1-len(set(tw))/len(tw) if len(tw)>20 else 0;checks['task_repetition']=round(trep,3)
- if checks['repetition']>0.65 and checks['repetition']>trep+0.15:issues.append('repetition_collapse')
+ if not code_only and checks['repetition']>0.65 and checks['repetition']>trep+0.15:issues.append('repetition_collapse')
 
  # Discord/log headers (name — DD.MM.YYYY HH:MM) must survive translation exactly,
  # in order; only for translation/preservation tasks with at least 2 headers,
@@ -44,19 +51,43 @@ def main():
  hdr=r'(?m)^.+ — \d{2}\.\d{2}\.\d{4} \d{2}:\d{2}[ \t]*$'
  th=re.findall(hdr,task);oh=re.findall(hdr,out)
  checks['headers_task']=len(th);checks['headers_out']=len(oh)
- if len(th)>=2 and re.search(r'(?i)übersetz|erhalt|bewahr',task) and oh!=th:issues.append('header_mismatch')
- # candidate references in word form, unless task itself uses them
- if re.search(r'(?i)\b(kandidat|candidate|option)\s*[A-Z0-9]\b',out) and not re.search(r'(?i)\b(kandidat|candidate|option)\b',task):issues.append('candidate_word_leak')
+ if len(th)>=2 and re.search(preserve,task) and oh!=th:issues.append('header_mismatch')
+ # Candidate references in word form ('Candidate A'), unless task uses them.
+ # Whitespace + uppercase/digit label required: the JS variable 'candidates'
+ # is not a leak (case-insensitive [A-Z] used to match its trailing 's').
+ if re.search(r'\b(?i:kandidat|candidate|option)\s+[A-Z0-9]\b',out) and not re.search(r'(?i)\b(kandidat|candidate|option)\b',task):issues.append('candidate_word_leak')
  # allowed labels named in task must match exactly, case-sensitive
  m=re.search(r'([A-ZÄÖÜ]{2,})(?:\s+oder\s+|/)([A-ZÄÖÜ]{2,})',task)
  if m:
   labels={m.group(1),m.group(2)}
   vals=[v.strip() for v in re.findall(r':\s*(\S+)',out)]
   if vals and any(v not in labels for v in vals):issues.append('label_format_mismatch')
- # coding tasks: output must at least parse as Python when code requested
- if re.search(r'(?i)python|funktion|klasse|code',task) and re.search(r'(?i)nur code|schreibe',task):
-  code=re.sub(r'^```(?:python)?|```$','',out.strip(),flags=re.M)
-  try:compile(code,'<out>','exec')
-  except SyntaxError:issues.append('code_syntax_error')
- print(json.dumps({'ok':not issues,'role':'general_verifier','task_id':os.environ.get('TASK_ID','task-local'),'run_id':os.environ.get('RUN_ID',uuid.uuid4().hex[:12]),'attempt':int(os.environ.get('ATTEMPT','1')),'checker':'general-validator','checker_version':'1.5','ruleset_version':'1.5','output_sha256':hashlib.sha256(out.encode()).hexdigest(),'status':'PASS' if not issues else 'FAIL','timestamp':datetime.datetime.now(datetime.timezone.utc).isoformat(),'failed_checks':issues,'checks':checks,'issues':issues},ensure_ascii=False));return 0 if not issues else 1
+ # Coding tasks: parse in the declared language, not always as Python.
+ # (Valid JavaScript used to fail here as a Python SyntaxError.)
+ if code_only or (re.search(r'(?i)python|javascript|funktion|klasse|code',task) and re.search(r'(?i)nur code|schreibe',task)):
+  code=re.sub(r'^```(?:python|javascript|js|css)?|```$','',out.strip(),flags=re.M)
+  if re.search(r'(?i)ausgabe ist ausschlie(?:ss|ß)lich (?:der |das )?css|\bnur css\b',task):lang='css'
+  elif re.search(r'(?i)\b(?:javascript|node\.?js|node)\b',task):lang='javascript'
+  elif re.search(r'(?i)\bpython\b',task):lang='python'
+  elif re.search(r'(?i)\bcss\b',task):lang='css'
+  else:lang='python'
+  checks['code_lang']=lang
+  if lang=='javascript':
+   # A lone class-method fragment is valid repair output but not a valid
+   # file; wrap it in a dummy class for the syntax check only.
+   if re.match(r'^(?!function\b|class\b|const\b|let\b|var\b|if\b|for\b|while\b|return\b|async\s+function\b)[A-Za-z_$][\w$]*\s*\([^;{}]*\)\s*\{',code.strip()):
+    code='class __Fragment {\n'+code+'\n}\n';checks['code_fragment']='method'
+   try:
+    with tempfile.NamedTemporaryFile('w',suffix='.js',delete=False,encoding='utf-8') as f:f.write(code);tmp=f.name
+    r=subprocess.run(['node','--check',tmp],capture_output=True,text=True,timeout=30)
+    os.unlink(tmp)
+    if r.returncode!=0:issues.append('code_syntax_error')
+   except Exception:issues.append('code_syntax_unchecked')
+  elif lang=='css':
+   if code.count('{')!=code.count('}') or '{' not in code:issues.append('code_syntax_error')
+  else:
+   try:compile(code,'<out>','exec')
+   except SyntaxError:issues.append('code_syntax_error')
+ if 'ALL TESTS PASSED' in task and 'ALL TESTS PASSED' not in out:issues.append('missing_end_marker')
+ print(json.dumps({'ok':not issues,'role':'general_verifier','task_id':os.environ.get('TASK_ID','task-local'),'run_id':os.environ.get('RUN_ID',uuid.uuid4().hex[:12]),'attempt':int(os.environ.get('ATTEMPT','1')),'checker':'general-validator','checker_version':'1.7','ruleset_version':'1.7','output_sha256':hashlib.sha256(out.encode()).hexdigest(),'status':'PASS' if not issues else 'FAIL','timestamp':datetime.datetime.now(datetime.timezone.utc).isoformat(),'failed_checks':issues,'checks':checks,'issues':issues},ensure_ascii=False));return 0 if not issues else 1
 if __name__=='__main__':raise SystemExit(main())

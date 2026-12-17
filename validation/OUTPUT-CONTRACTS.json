@@ -1,5 +1,5 @@
 {
- "version": "1.2",
+ "version": "1.3",
  "layers": {
   "internal_transport": {
    "markers_allowed": [
@@ -20,7 +20,9 @@
   "format",
   "freshness",
   "hash_binding",
-  "log_header_sequence"
+  "log_header_sequence",
+  "code_syntax_declared_language",
+  "required_end_marker"
  ],
  "not_proven": [
   "semantic_correctness"

@@ -153,6 +153,13 @@
     "verification": "deterministic check or judge-confirmed retest",
     "version": 1
   },
+  "validator-prose-heuristics-on-code": {
+    "origin": "Minesweeper programming test with routine cluster use 2026-12-17",
+    "sha256": "8b467d9c1f9903dd079c2ac0cdc77ef1a1f2d7db047006398e7eef250a3f2b15",
+    "status": "active",
+    "verification": "general verifier regression 12/12 incl. negative cases",
+    "version": 1
+  },
   "verifier-false-positive-context": {
     "origin": "facharbeiter benchmark 2026-12-17",
     "sha256": "7405fdcabf43559b036634d993cd572cb06f31e995c914731ef76cc9192f5a34",

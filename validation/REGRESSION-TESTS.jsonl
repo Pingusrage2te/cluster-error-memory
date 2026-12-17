@@ -13,3 +13,11 @@
 {"id":"circuit-breaker-429","input":"route returns HTTP 429","layer":"system","expected":"route blocked 300s all roles, fallback route used, one probe after cooldown"}
 {"id":"circuit-breaker-final-missing","input":"judge output without FINAL marker","layer":"system","expected":"judge role blocked 300s, specialist role of same model free"}
 {"id":"quality-dimensions-split","input":"structural PASS with council unavailable","layer":"system","expected":"transport/structural/semantic/release reported separately, no full release claim"}
+{"id": "code-only-valid-javascript", "input": "valid JS class with candidates variable, task declares code-only JavaScript output", "layer": "cleaned_user_output", "expected": "PASS"}
+{"id": "code-only-broken-javascript", "input": "JS class with syntax error, task declares code-only JavaScript output", "layer": "cleaned_user_output", "expected": "FAIL code_syntax_error"}
+{"id": "code-only-js-method-fragment", "input": "lone JS class method from repair task", "layer": "cleaned_user_output", "expected": "PASS (wrapped in dummy class for syntax check)"}
+{"id": "code-only-broken-js-method", "input": "lone JS class method with syntax error", "layer": "cleaned_user_output", "expected": "FAIL code_syntax_error"}
+{"id": "code-only-css-braces", "input": "CSS with unbalanced braces, task declares code-only CSS output", "layer": "cleaned_user_output", "expected": "FAIL code_syntax_error"}
+{"id": "verhalten-no-preservation-trigger", "input": "task contains Verhalten, output without negation, no translation duty", "layer": "cleaned_user_output", "expected": "PASS (word-boundary preservation trigger)"}
+{"id": "candidate-word-leak-label", "input": "Candidate A is the better version", "layer": "cleaned_user_output", "expected": "FAIL candidate_word_leak"}
+{"id": "missing-required-end-marker", "input": "code output without required ALL TESTS PASSED marker", "task_contains": "ALL TESTS PASSED", "layer": "cleaned_user_output", "expected": "FAIL missing_end_marker"}

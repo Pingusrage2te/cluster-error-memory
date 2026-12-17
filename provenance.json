@@ -111,6 +111,13 @@
     "verification": "deterministic check or judge-confirmed retest",
     "version": 1
   },
+  "reasoning-only-output": {
+    "origin": "observed delegation failure 2026-12-17 test script",
+    "sha256": "bb682ceed751267e8ef83b8e91e928a55b4bdaa69cdf4ce0b488bcd6ea1b2d09",
+    "status": "active",
+    "verification": "mock test 4/4",
+    "version": 1
+  },
   "repetition-quality-collapse": {
     "origin": "verified benchmark or observed delegation failure",
     "sha256": "258fea93125b787d70d5bc9cef4e559d7f5ec26d42e63653a3b87f81d6615163",

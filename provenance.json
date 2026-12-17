@@ -69,6 +69,13 @@
     "verification": "deterministic check or judge-confirmed retest",
     "version": 1
   },
+  "negation-loss": {
+    "origin": "benchmark B task 74",
+    "sha256": "9c8647887db1daf133e3ae92666d88ffc674f22a7101be3efc32edb9fafa729a",
+    "status": "active",
+    "verification": "general verifier 1.2 negation_loss test",
+    "version": 1
+  },
   "only-value-sentence-majority": {
     "origin": "80-task cluster benchmark 2026-12-17",
     "sha256": "9bb50ea42e836ff708545bb1a06a2cb125923b3f467a790715aee9b37d07beb7",

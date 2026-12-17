@@ -71,7 +71,7 @@
   },
   "negation-loss": {
     "origin": "benchmark B task 74",
-    "sha256": "a7bb193c5e4ed672c4e2beb5051c096a61add85e8e4a45bbc9ed67ab5ed60703",
+    "sha256": "42465de37072daaed1e9f61dc766ca9711ad55f5e1b250cc3ab6859a50797500",
     "status": "active",
     "verification": "general verifier 1.2 negation_loss test",
     "version": 2

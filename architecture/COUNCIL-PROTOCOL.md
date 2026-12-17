@@ -9,3 +9,7 @@ Checks: 1 completeness 2 semantics/negation 3 format/markup
 4 no invention 5 target language.
 Vote: JSON verdict PASS/FAIL + failed check ids + short reason.
 Majority >=2 PASS releases to General verifier; otherwise repair/escalate.
+Members have specialisms (Flint reasoning/logic, Solar localisation/language,
+Kilo Auto general/format) but each checks all 5 points.
+Round 2 cross-check: each member reviews anonymised votes of the others
+against task/output; objections recorded, majority rule unchanged.

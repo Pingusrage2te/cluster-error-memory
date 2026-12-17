@@ -1,0 +1,86 @@
+{
+  "answer-sentence-only-name": {
+    "origin": "verified benchmark or observed delegation failure",
+    "sha256": "0ca4c551af825ad307d134659759590379eb6b8f989048456a1203cd17ef201a",
+    "status": "active",
+    "verification": "deterministic check or judge-confirmed retest",
+    "version": 1
+  },
+  "batch-format-collapse": {
+    "origin": "verified benchmark or observed delegation failure",
+    "sha256": "90ab35edd2154f540b9a409916b1d66b28ec26471c36e962c99c91748479b5a4",
+    "status": "active",
+    "verification": "deterministic check or judge-confirmed retest",
+    "version": 1
+  },
+  "date-difference-ambiguity": {
+    "origin": "verified benchmark or observed delegation failure",
+    "sha256": "9eee1d2eb554ee43e8ad4d5b8ba53619b0df5c788eb3d000d60af980ad1bafc1",
+    "status": "active",
+    "verification": "deterministic check or judge-confirmed retest",
+    "version": 1
+  },
+  "equation-echo-only-number": {
+    "origin": "verified benchmark or observed delegation failure",
+    "sha256": "5a30da8a3259e8cdb2c2df0346b5145ab22a53368130c623cb3cf4366e1d7879",
+    "status": "active",
+    "verification": "deterministic check or judge-confirmed retest",
+    "version": 1
+  },
+  "json-markdown-fence": {
+    "origin": "verified benchmark or observed delegation failure",
+    "sha256": "abbd0dc16b7cfec48ee65fc1d7ef180d51728deab03a421bf8c988e3a1f54275",
+    "status": "active",
+    "verification": "deterministic check or judge-confirmed retest",
+    "version": 1
+  },
+  "majority-systematic-bias": {
+    "origin": "verified benchmark or observed delegation failure",
+    "sha256": "451150d8f284ab244d2922bf0559d409907d2cf4cc3096e24cbf44f80068cdc9",
+    "status": "active",
+    "verification": "deterministic check or judge-confirmed retest",
+    "version": 1
+  },
+  "percent-placeholder-collapse": {
+    "origin": "verified benchmark or observed delegation failure",
+    "sha256": "ee2a9a734714f1d36cab6533e81458eb10cfd72a6930de724072cd26bc28a205",
+    "status": "active",
+    "verification": "deterministic check or judge-confirmed retest",
+    "version": 1
+  },
+  "reasoning-leak-truncation": {
+    "origin": "verified benchmark or observed delegation failure",
+    "sha256": "fb591287103e54bbbd0395384d769e86c9f3a3243aa0642c34d53e9850b6a403",
+    "status": "active",
+    "verification": "deterministic check or judge-confirmed retest",
+    "version": 1
+  },
+  "repetition-quality-collapse": {
+    "origin": "verified benchmark or observed delegation failure",
+    "sha256": "258fea93125b787d70d5bc9cef4e559d7f5ec26d42e63653a3b87f81d6615163",
+    "status": "active",
+    "verification": "deterministic check or judge-confirmed retest",
+    "version": 1
+  },
+  "short-entry-omission": {
+    "origin": "verified benchmark or observed delegation failure",
+    "sha256": "20e98ce575a93187507e5669e6dea3438946c4bc8a2a7017f792bcfa1d3d2474",
+    "status": "active",
+    "verification": "deterministic check or judge-confirmed retest",
+    "version": 1
+  },
+  "source-copy-majority": {
+    "origin": "verified benchmark or observed delegation failure",
+    "sha256": "b5a73335551de95429227f0af60066f75b2c01ba5768b913c44c6e0dc7a32452",
+    "status": "active",
+    "verification": "deterministic check or judge-confirmed retest",
+    "version": 1
+  },
+  "translation-ministry": {
+    "origin": "verified benchmark or observed delegation failure",
+    "sha256": "a29076cfe2651e838bd3de8aadc6bf65a1de5fcbdbd9aff322db367e6993c965",
+    "status": "active",
+    "verification": "deterministic check or judge-confirmed retest",
+    "version": 1
+  }
+}

@@ -1,5 +1,5 @@
 {
- "version": "1.1",
+ "version": "1.2",
  "layers": {
   "internal_transport": {
    "markers_allowed": [
@@ -43,5 +43,28 @@
   "status",
   "timestamp",
   "failed_checks"
- ]
+ ],
+ "quality_dimensions": {
+  "transport_execution": [
+   "full",
+   "degraded"
+  ],
+  "structural_integrity": [
+   "pass",
+   "fail",
+   "not_checked"
+  ],
+  "semantic_translation": [
+   "pass",
+   "judge_resolved",
+   "unchecked",
+   "not_applicable"
+  ],
+  "final_release": [
+   "released",
+   "released_semantic_unchecked",
+   "escalated"
+  ]
+ },
+ "semantic_rule": "General verifier PASS proves form only; translation semantic quality requires council pass or judge resolution, otherwise unchecked conditional release."
 }

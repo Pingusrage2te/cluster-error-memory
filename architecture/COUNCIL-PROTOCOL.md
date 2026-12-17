@@ -13,3 +13,14 @@ Members have specialisms (Flint reasoning/logic, Solar localisation/language,
 Kilo Auto general/format) but each checks all 5 points.
 Round 2 cross-check: each member reviews anonymised votes of the others
 against task/output; objections recorded, majority rule unchanged.
+
+## Translation council (2026-12-17)
+Exception to "not every task": every translation/localisation result is
+council-checked, because context, colloquial language, irony, and fragmented
+sentences make semantic errors likely and structural checks cannot see them.
+Single voting round (3 calls, no cross-check round) inside the specialist
+worker, so the circuit breaker applies to council routes as well.
+Roles: Solar language, Flint meaning/negation, Kilo language/general.
+Any FAIL vote goes to the judge for decision/minimal correction.
+Checked requires >=2 valid votes with >=1 independent of the author;
+otherwise semantic quality is `unchecked` and release is conditional.

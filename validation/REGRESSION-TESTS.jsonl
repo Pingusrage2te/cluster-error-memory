@@ -8,3 +8,8 @@
 {"id":"header-sequence-exact","input":"A — 01.01.2026 10:00 / B — 01.01.2026 10:01 unchanged","task_contains":"translation, at least 2 log headers","layer":"cleaned_user_output","expected":"PASS"}
 {"id":"header-renamed","input":"username in header partly translated, header list differs","task_contains":"translation, at least 2 log headers","layer":"cleaned_user_output","expected":"FAIL header_mismatch"}
 {"id":"header-summary-no-duty","input":"summary without log headers","task_contains":"summary of a log, no translation/preservation duty","layer":"cleaned_user_output","expected":"PASS"}
+{"id":"council-author-only-unchecked","input":"only author model votes PASS, other council routes unavailable","layer":"system","expected":"semantic_translation unchecked, released_semantic_unchecked"}
+{"id":"council-contradiction-judge","input":"council votes PASS/FAIL/PASS on translation","layer":"system","expected":"judge decides, semantic_translation judge_resolved or ESCALATE"}
+{"id":"circuit-breaker-429","input":"route returns HTTP 429","layer":"system","expected":"route blocked 300s all roles, fallback route used, one probe after cooldown"}
+{"id":"circuit-breaker-final-missing","input":"judge output without FINAL marker","layer":"system","expected":"judge role blocked 300s, specialist role of same model free"}
+{"id":"quality-dimensions-split","input":"structural PASS with council unavailable","layer":"system","expected":"transport/structural/semantic/release reported separately, no full release claim"}

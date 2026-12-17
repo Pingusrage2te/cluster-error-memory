@@ -1,0 +1,14 @@
+{"role":"protocol_advisor","type":"deterministic_ruleset_no_llm","version":"1.1",
+"maintainer":"memory_curator_proposes_cabal_approves",
+"checklist":[
+ {"id":1,"check":"completeness","rule":"all task parts answered, nothing omitted"},
+ {"id":2,"check":"semantics_negation","rule":"meaning preserved, negations not dropped or inverted"},
+ {"id":3,"check":"format_markup","rule":"names, timestamps, URLs, mentions, markup, placeholders exact"},
+ {"id":4,"check":"no_invention","rule":"no facts, numbers or claims absent from source/task"},
+ {"id":5,"check":"target_language","rule":"output language matches instruction"},
+ {"id":6,"check":"only_value","rule":"only-value tasks contain only the value"},
+ {"id":7,"check":"no_leak","rule":"no reasoning, candidate references or internal markers"},
+ {"id":8,"check":"proportion","rule":"length proportionate; repetitive source may stay repetitive"}],
+"vote":"JSON PASS/FAIL + failed ids + short reason",
+"cross_check":"round 2 anonymised peer vote review",
+"change_rule":"version bump + regression case + provenance; no silent edits"}

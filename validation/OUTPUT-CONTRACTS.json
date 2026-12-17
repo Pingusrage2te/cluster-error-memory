@@ -1,0 +1,4 @@
+{"version":"1.0","layers":{"internal_transport":{"markers_allowed":["FINAL:"]},"cleaned_user_output":{"markers_forbidden":["FINAL:","candidate_label"]}},
+"deterministic_scope":["exact_strings","markup_sets","placeholder_sets","format","freshness","hash_binding"],
+"not_proven":["semantic_correctness"],"repair":{"max_attempts":1,"then":["FAIL","ESCALATE"]},
+"report_required":["task_id","run_id","attempt","checker","checker_version","ruleset_version","output_sha256","status","timestamp","failed_checks"]}

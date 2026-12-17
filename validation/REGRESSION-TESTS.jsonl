@@ -1,0 +1,5 @@
+{"id":"final-marker-layer","input":"FINAL: answer","layer":"internal_transport","expected":"extract answer"}
+{"id":"final-marker-leak","input":"FINAL: answer","layer":"cleaned_user_output","expected":"FAIL"}
+{"id":"candidate-label-only","input":"[2]","layer":"cleaned_user_output","expected":"FAIL"}
+{"id":"stale-output","input":"previous result","layer":"cleaned_user_output","expected":"FAIL"}
+{"id":"judge-fallback","input":"forced judge failure","layer":"system","expected":"fresh fallback output"}

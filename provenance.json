@@ -62,6 +62,13 @@
     "verification": "deterministic general-verifier 1.1 regression, 5 cases",
     "version": 1
   },
+  "judge-specialist-correlation": {
+    "origin": "facharbeiter benchmark 2026-12-17",
+    "sha256": "177b183f98e0a548ad2a41c792b40bda5b24e69b8af17ea0b03eeba0d2dbeb7f",
+    "status": "active",
+    "verification": "benchmark regression",
+    "version": 1
+  },
   "majority-systematic-bias": {
     "origin": "verified benchmark or observed delegation failure",
     "sha256": "451150d8f284ab244d2922bf0559d409907d2cf4cc3096e24cbf44f80068cdc9",
@@ -125,11 +132,25 @@
     "verification": "deterministic check or judge-confirmed retest",
     "version": 1
   },
+  "specialist-route-failure": {
+    "origin": "facharbeiter benchmark 2026-12-17",
+    "sha256": "4f5c0c39fb3f5d7dd81bdf45d8640497c192c3e2df7fa723c7db3826a0d7a26e",
+    "status": "active",
+    "verification": "benchmark regression",
+    "version": 1
+  },
   "translation-ministry": {
     "origin": "verified benchmark or observed delegation failure",
     "sha256": "a29076cfe2651e838bd3de8aadc6bf65a1de5fcbdbd9aff322db367e6993c965",
     "status": "active",
     "verification": "deterministic check or judge-confirmed retest",
+    "version": 1
+  },
+  "verifier-false-positive-context": {
+    "origin": "facharbeiter benchmark 2026-12-17",
+    "sha256": "7405fdcabf43559b036634d993cd572cb06f31e995c914731ef76cc9192f5a34",
+    "status": "active",
+    "verification": "benchmark regression",
     "version": 1
   }
 }

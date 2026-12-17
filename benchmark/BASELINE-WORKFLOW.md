@@ -1,6 +1,6 @@
 # Baseline Workflow: single strong model vs cluster
-Purpose: reference values for resource saving. Give this file plus
-baseline-tasks.json to another full LLM.
+Purpose: reference values for resource saving. Give only BASELINE-BLIND-PACK.md to another full LLM.
+baseline-tasks.json contains check_regex and must stay with the scorer.
 
 Rules:
 1. One model only. No cluster, no delegation, no web, no tools except
@@ -11,7 +11,8 @@ Rules:
 4. Record per task: start/end time (seconds), input tokens, output
    tokens, total tokens (provider-reported; if unavailable, estimate
    chars/4 and mark estimated), answer verbatim.
-5. Score with check_regex (case-insensitive, dotall) on the verbatim
+5. Score afterwards with check_regex (dotall; case-insensitive except
+nominal-1 lowercase task, which is case-sensitive) on the verbatim
    answer. Report raw pass count. Separately list content-correct
    answers that fail only the regex (known case: nominal-7 word order).
 6. Report: pass x/34 raw and corrected, total seconds, median seconds

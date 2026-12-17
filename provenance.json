@@ -203,7 +203,10 @@
   "version": 1
  },
  "localisation-long-entry-truncation": {
-  "source": "HOI4 mod localisation benchmark 2026-12-17, 30 entries, solar completion 4000/4000 truncated",
-  "sha256": "ed639540c521e7d4e67509d05345026aa21c994460305cfc7e4e5c7d38727e75"
+  "origin": "HOI4 mod localisation benchmark 2026-12-17, 30 long entries, solar completion 4000/4000 truncated",
+  "sha256": "ed639540c521e7d4e67509d05345026aa21c994460305cfc7e4e5c7d38727e75",
+  "status": "active",
+  "verification": "council FAIL incomplete last entry, escalation council_unresolved",
+  "version": 1
  }
 }

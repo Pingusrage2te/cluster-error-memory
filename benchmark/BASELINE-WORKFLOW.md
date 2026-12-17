@@ -23,3 +23,7 @@ nominal-1 lowercase task, which is case-sensitive) on the verbatim
    generation tokens.
 8. Comparison is valid only for identical tasks/order/scoring.
    Different task sets or retries invalidate the comparison.
+9. Score additionally with baseline-scorer-v2.py (deterministic,
+   exact sequences/tokens, translation invariants, coding syntax
+   without execution). Regex presence checks alone produce false
+   PASS (31/34 unanchored). Semantic quality scored separately.

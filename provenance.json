@@ -20,6 +20,13 @@
     "verification": "deterministic benchmark check",
     "version": 1
   },
+  "case-transform-literal": {
+    "origin": "final benchmark A 2026-12-17, 79/80",
+    "sha256": "3521d05077f1bd69f794f1aa83b7773f732ee94881f90dd56644efee3174c048",
+    "status": "active",
+    "verification": "deterministic benchmark check",
+    "version": 1
+  },
   "date-difference-ambiguity": {
     "origin": "verified benchmark or observed delegation failure",
     "sha256": "9eee1d2eb554ee43e8ad4d5b8ba53619b0df5c788eb3d000d60af980ad1bafc1",

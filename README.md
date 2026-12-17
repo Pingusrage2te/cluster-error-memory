@@ -13,3 +13,11 @@ checked instead of repeated.
 - Only verified, reproducible error patterns.
 - A rule is a check prompt, not proof. Deterministic verification remains required.
 - Majority agreement of one model family is not correctness.
+
+## Memory governance
+Continuous LLM summarisation can corrupt useful memories. Therefore:
+- Original entries are immutable evidence.
+- Summaries and merges are proposals, never silent replacements.
+- Deterministic curator checks schema, duplicates, similarity, keywords, and causal chains.
+- Merge/delete/rewrite only after a verified regression test or explicit approval.
+- Every change is versioned with provenance.

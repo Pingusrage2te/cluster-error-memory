@@ -55,6 +55,13 @@
     "verification": "deterministic benchmark check",
     "version": 1
   },
+  "judge-reasoning-leak-require-anywhere": {
+    "origin": "final benchmark B 2026-12-17, task 74 reasoning leak",
+    "sha256": "47c0f3a1781377bc8fb5837f8a82131b9f24189c7c201ad3839b943344d6d484",
+    "status": "active",
+    "verification": "deterministic general-verifier 1.1 regression, 5 cases",
+    "version": 1
+  },
   "majority-systematic-bias": {
     "origin": "verified benchmark or observed delegation failure",
     "sha256": "451150d8f284ab244d2922bf0559d409907d2cf4cc3096e24cbf44f80068cdc9",

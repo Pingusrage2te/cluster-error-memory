@@ -3,3 +3,5 @@
 {"id":"candidate-label-only","input":"[2]","layer":"cleaned_user_output","expected":"FAIL"}
 {"id":"stale-output","input":"previous result","layer":"cleaned_user_output","expected":"FAIL"}
 {"id":"judge-fallback","input":"forced judge failure","layer":"system","expected":"fresh fallback output"}
+{"id":"reasoning-leak-task74","input":"Das Medikament ist für Kinder geeignet. But if I'm being strict, I would correct [2] to include nicht.","layer":"cleaned_user_output","expected":"FAIL candidate_reference_leak + reasoning_leak"}
+{"id":"candidate-reference-in-task","input":"Text [1] bleibt.","task_contains":"[1]","layer":"cleaned_user_output","expected":"PASS"}

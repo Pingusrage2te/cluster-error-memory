@@ -71,10 +71,10 @@
   },
   "negation-loss": {
     "origin": "benchmark B task 74",
-    "sha256": "9c8647887db1daf133e3ae92666d88ffc674f22a7101be3efc32edb9fafa729a",
+    "sha256": "a7bb193c5e4ed672c4e2beb5051c096a61add85e8e4a45bbc9ed67ab5ed60703",
     "status": "active",
     "verification": "general verifier 1.2 negation_loss test",
-    "version": 1
+    "version": 2
   },
   "only-value-sentence-majority": {
     "origin": "80-task cluster benchmark 2026-12-17",

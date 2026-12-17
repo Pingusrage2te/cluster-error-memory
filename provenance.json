@@ -13,6 +13,13 @@
     "verification": "deterministic check or judge-confirmed retest",
     "version": 1
   },
+  "candidate-index-leak": {
+    "origin": "80-task cluster benchmark 2026-12-17",
+    "sha256": "fbfea6038f6ed480cbbe1936ad3f4405ea422a7477d676896abe8aca27292026",
+    "status": "active",
+    "verification": "deterministic benchmark check",
+    "version": 1
+  },
   "date-difference-ambiguity": {
     "origin": "verified benchmark or observed delegation failure",
     "sha256": "9eee1d2eb554ee43e8ad4d5b8ba53619b0df5c788eb3d000d60af980ad1bafc1",
@@ -34,11 +41,32 @@
     "verification": "deterministic check or judge-confirmed retest",
     "version": 1
   },
+  "judge-fallback-crash": {
+    "origin": "80-task cluster benchmark 2026-12-17",
+    "sha256": "7e12ce17d086c2e40a5106987dc5c29c15eea185f718578eb50c1da24df4fbc0",
+    "status": "active",
+    "verification": "deterministic benchmark check",
+    "version": 1
+  },
   "majority-systematic-bias": {
     "origin": "verified benchmark or observed delegation failure",
     "sha256": "451150d8f284ab244d2922bf0559d409907d2cf4cc3096e24cbf44f80068cdc9",
     "status": "active",
     "verification": "deterministic check or judge-confirmed retest",
+    "version": 1
+  },
+  "only-value-sentence-majority": {
+    "origin": "80-task cluster benchmark 2026-12-17",
+    "sha256": "9bb50ea42e836ff708545bb1a06a2cb125923b3f467a790715aee9b37d07beb7",
+    "status": "active",
+    "verification": "deterministic benchmark check",
+    "version": 1
+  },
+  "parity-majority-error": {
+    "origin": "80-task cluster benchmark 2026-12-17",
+    "sha256": "66a3b8e7639a16076a4919529cb2e9d59dbf7bbb6a9e0f84f34e03db2f42f30a",
+    "status": "active",
+    "verification": "deterministic benchmark check",
     "version": 1
   },
   "percent-placeholder-collapse": {
